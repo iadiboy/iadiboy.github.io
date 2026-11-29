@@ -10,12 +10,12 @@
 <meta property="og:url" content="https://iadiboy.github.io/">
 <meta property="og:title" content="Govind Singh | Desktop Support and IT Operations Engineer">
 <meta property="og:description" content="Supporting 500+ users on macOS, Windows and Linux. Device management, automation and monitoring.">
-<meta name="theme-color" content="#E8EDF1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232B4BFF%22/></svg>">
+<meta name="theme-color" content="#0D0D0E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23E8782A%22/></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -33,263 +33,483 @@
 
 <style>
 :root{
-  --fog:#E8EDF1; --stage:#F6F8FA; --ink:#0E1C29; --steel:#566574;
-  --cobalt:#2B4BFF; --amber:#F2A900; --line:#C9D3DB;
-  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  --bg:#0D0D0E; --panel:#1A1A1C; --text:#F3F1EE; --muted:#9A9A9F;
+  --orange:#E8782A; --line:rgba(255,255,255,.09);
+  --font:"Manrope","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--fog);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{
+  margin:0;color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 600px at 100% 0%, rgba(180,86,26,.45), transparent 60%),
+    radial-gradient(800px 500px at 0% 100%, rgba(180,86,26,.25), transparent 60%),
+    var(--bg);
+}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
-.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
-.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:999px;z-index:20}
+h1,h2,h3,p,ul,ol,dl{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:1rem;top:-4rem;background:#fff;color:#111;padding:.6rem 1rem;border-radius:999px;z-index:30}
 .skip:focus{top:1rem}
 
-/* header */
-.top{position:sticky;top:0;z-index:10;background:rgba(232,237,241,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
-.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none}
-.nav{display:flex;align-items:center;gap:1.6rem;font-weight:500;font-size:.97rem}
-.nav a{text-decoration:none}
-.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:.3em}
+.shell{width:min(1360px,100% - 2rem);margin:1rem auto 3rem}
 
-/* buttons */
-.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:999px;border:2px solid var(--ink);font-weight:600;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
-.btn-solid{background:var(--ink);color:#fff}
-.btn-solid:hover{background:var(--cobalt);border-color:var(--cobalt)}
-.btn-line{background:transparent;color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:#fff}
+/* ---------- dashboard ---------- */
+.app{display:grid;grid-template-columns:330px minmax(0,1fr) 360px;gap:1.25rem;align-items:stretch}
+.panel{background:rgba(26,26,28,.88);border:1px solid var(--line);border-radius:32px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.profile,.metrics{padding:1.6rem}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3.5rem;align-items:center;padding:3.5rem 0 5rem}
-h1{font-family:var(--head);font-weight:700;font-size:clamp(3.2rem,8vw,6rem);line-height:.98;letter-spacing:-.035em;margin:0 0 1.5rem}
-.lede{font-family:var(--head);font-weight:500;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.25;letter-spacing:-.01em;margin:0 0 1.25rem;max-width:26em}
-.intro{color:var(--steel);max-width:34em;margin:0 0 2rem}
-.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.5rem}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem;max-width:34em}
-.facts li{border-left:3px solid var(--cobalt);padding-left:.9rem;line-height:1.35}
-.facts strong{display:block;font-family:var(--head);font-size:1.5rem;font-weight:700}
+/* profile */
+.p-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.p-title{font-weight:600;color:var(--muted)}
+.round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;border:0;cursor:pointer;text-decoration:none;transition:background .2s}
+.round:hover{background:var(--orange)}
+.avatar{position:relative;width:104px;height:104px;margin:0 auto 1rem;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#3a3a3f,#232326);border:3px solid #fff;display:grid;place-items:center;font-weight:800;font-size:1.6rem}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:center}
+.role{text-align:center;color:var(--muted);font-size:.92rem;margin:.35rem 0 1.1rem}
+.p-actions{display:flex;justify-content:center;gap:.6rem}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.2rem 0 1.6rem}
+.tags li{padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.09);font-size:.82rem}
+.p-sub{font-size:1.1rem;font-weight:700;margin-bottom:1rem}
+.info{display:grid;gap:.95rem}
+.info li{display:flex;align-items:center;gap:.85rem}
+.ico{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.info .grow{flex:1;min-width:0}
+.info small{display:block;color:var(--muted);font-size:.78rem}
+.info b{font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
 
-/* 3D stage */
-.stage{position:relative;aspect-ratio:1/1;background:var(--stage);border-radius:28px;overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.fallback{display:none;position:absolute;inset:0;margin:0;padding:2rem;align-items:center;justify-content:center;text-align:center;color:var(--steel)}
-.stage.no-webgl canvas{display:none}
-.stage.no-webgl .fallback{display:flex}
-.legend{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
-.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .95rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:500;font-size:.95rem;cursor:pointer}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-.chip i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--c);box-shadow:0 0 0 2px var(--stage)}
-.caption{color:var(--steel);font-size:.9rem;margin:.8rem 0 0;max-width:34em}
+/* scene */
+.scene{position:relative;min-height:680px;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 38%,#2c2c30 0%,#141415 72%)}
+.scene::before{content:"";position:absolute;left:8%;right:8%;bottom:-18%;height:55%;background:radial-gradient(closest-side,rgba(232,120,42,.38),transparent);pointer-events:none}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.fallback{display:none;position:absolute;inset:0;padding:2rem;align-items:center;justify-content:center;text-align:center;color:var(--muted)}
+.scene.no-webgl canvas{display:none}
+.scene.no-webgl .fallback{display:flex}
+.scene-top{position:absolute;z-index:3;top:1rem;left:1rem;right:1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(30,30,33,.65);color:#fff;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
+.chip i{width:.75rem;height:.75rem;border-radius:3px;background:var(--c);display:inline-block}
+.callout{padding:.55rem .95rem;border-radius:16px;background:rgba(30,30,33,.7);border:1px solid var(--line);line-height:1.2}
+.callout small{display:block;color:var(--muted);font-size:.74rem}
+.callout b{color:var(--orange);font-size:1.1rem;font-weight:700}
 
-/* sections */
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1.5rem 4rem;padding:4.5rem 0;border-top:1px solid var(--line)}
-.sec h2{position:sticky;top:6rem;align-self:start;font-family:var(--head);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1.1;letter-spacing:-.02em;margin:0}
-.sec-body{max-width:44rem}
-.sub{font-family:var(--head);font-size:1.35rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .6rem}
-.sub:not(:first-child){margin-top:2.5rem}
+/* hotspots */
+.spot{position:absolute;z-index:3}
+.hot{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(40,40,44,.75);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+.hot .ic{width:16px;height:16px;transition:transform .25s}
+.hot[aria-expanded="true"]{background:var(--orange);border-color:var(--orange)}
+.hot[aria-expanded="true"] .ic{transform:rotate(45deg)}
+.note{display:none;position:absolute;top:46px;left:0;width:min(250px,70vw);padding:.85rem 1rem;border-radius:18px;background:rgba(30,30,33,.95);border:1px solid var(--line);font-size:.88rem;line-height:1.45}
+.spot.r .note{left:auto;right:0}
+.note.show{display:block}
+.note strong{display:block;color:var(--orange);margin-bottom:.15rem}
+.s1{left:12%;top:24%}
+.s2{right:10%;top:42%}
+.s3{left:20%;top:60%}
 
-/* timeline */
-.job{position:relative;padding:0 0 2.5rem 1.8rem;border-left:2px solid var(--line)}
+/* dock */
+.dock{position:absolute;z-index:3;left:50%;bottom:1.1rem;transform:translateX(-50%);display:flex;gap:.55rem;padding:.5rem;border-radius:999px;background:rgba(30,30,33,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.dock a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);text-decoration:none;transition:background .2s}
+.dock a:hover{background:var(--orange)}
+
+/* metrics */
+.metrics{background:linear-gradient(165deg,#B4561A 0%,#8A3F12 55%,#4A210A 100%);border-color:rgba(255,255,255,.14)}
+.m-head{margin-bottom:1rem}
+.m-head h2{font-size:1.15rem;font-weight:700}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tile{border-radius:22px;padding:.95rem 1rem;display:flex;flex-direction:column;gap:.15rem;min-height:104px}
+.tile.big{min-height:170px}
+.t-top{display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.t-label{font-size:.82rem;font-weight:600}
+.t-val{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:auto}
+.t-note{font-size:.78rem;opacity:.85;line-height:1.3}
+.light{background:#F5F5F5;color:#17171A}
+.dark{background:#141416;color:#fff}
+.glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);color:#fff}
+.badge{padding:.12rem .5rem;border-radius:8px;background:rgba(255,255,255,.2);font-size:.7rem;font-weight:700}
+.light .badge{background:var(--orange);color:#fff}
+.ruler{height:16px;margin-top:.6rem;opacity:.4;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px)}
+.m-sub{font-size:1rem;font-weight:700;margin:1.4rem 0 .4rem}
+.line-chart{display:block;width:100%;height:auto}
+.tl{display:grid;gap:.45rem;margin-top:.4rem;font-size:.84rem;line-height:1.35}
+.tl li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem}
+.tl time{font-weight:700}
+
+/* content blocks */
+.block{margin-top:1.25rem;padding:2.5rem}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1.5rem 3rem}
+.sec>h2{align-self:start;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.sec-body{max-width:46rem}
+.sec-body p+p{margin-top:1rem}
+.lede{font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:999px;border:2px solid #fff;font-weight:700;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn-solid{background:var(--orange);border-color:var(--orange);color:#111}
+.btn-solid:hover{background:#fff;border-color:#fff}
+.btn-line:hover{background:#fff;color:#111}
+.sub{font-size:1.2rem;font-weight:700;margin:0 0 .6rem}
+.sub:not(:first-child){margin-top:2rem}
+
+.job{position:relative;padding:0 0 2.2rem 1.8rem;border-left:2px solid var(--line)}
 .job:last-child{padding-bottom:0}
-.job::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--cobalt)}
-.job h3{font-family:var(--head);font-size:1.35rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .3rem}
-.meta{color:var(--steel);margin:0 0 1rem}
-.job ul{margin:0;padding-left:1.2rem}
-.job li{margin-bottom:.55rem}
+.job::before{content:"";position:absolute;left:-7px;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.job h3{font-size:1.2rem;font-weight:700;line-height:1.25}
+.meta{color:var(--muted);margin:.25rem 0 .9rem}
+.job ul{list-style:disc;padding-left:1.2rem}
+.job li{margin-bottom:.5rem}
 
-/* skills, projects, lists */
-.skills{display:grid;grid-template-columns:minmax(10rem,14rem) 1fr;gap:1.1rem 2rem;margin:0}
-.skills dt{font-weight:600}
-.skills dd{margin:0}
-.proj{margin-bottom:2rem}
-.proj h3{font-family:var(--head);font-size:1.25rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .3rem}
-.proj p{margin:0;max-width:60ch}
-.plain{list-style:none;margin:0;padding:0}
-.plain li{padding:.55rem 0;border-bottom:1px solid var(--line)}
-.contact a{font-family:var(--head);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:500;letter-spacing:-.01em;text-underline-offset:.25em}
-.contact a:hover{color:var(--cobalt)}
-.contact span{display:block;color:var(--steel);font-size:.95rem}
-.foot{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--steel);font-size:.9rem}
+.skills{display:grid;grid-template-columns:minmax(10rem,14rem) 1fr;gap:1rem 2rem}
+.skills dt{font-weight:700}
+.skills dd{margin:0;color:#D9D7D3}
+.proj+.proj{margin-top:1.5rem}
+.proj h3{font-size:1.1rem;font-weight:700}
+.proj p{color:#D9D7D3;max-width:60ch}
+.plain li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.contact a{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;text-underline-offset:.25em}
+.contact a:hover{color:var(--orange)}
+.contact span{display:block;color:var(--muted);font-size:.9rem}
+.foot{margin-top:1.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 
 /* one page-load moment */
-@keyframes rise{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){.stage{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .app>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .app>:nth-child(2){animation-delay:.1s}
+  .app>:nth-child(3){animation-delay:.2s}
+}
 
 /* responsive */
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;gap:2.5rem}
+@media (max-width:1180px){
+  .app{grid-template-columns:1fr}
+  .scene{min-height:560px}
   .sec{grid-template-columns:1fr}
-  .sec h2{position:static}
-  .nav a:not(.btn){display:none}
 }
 @media (max-width:560px){
+  .block{padding:1.6rem}
   .skills{grid-template-columns:1fr;gap:.2rem}
   .skills dd{margin-bottom:.9rem}
-  .facts{grid-template-columns:1fr}
+  .scene{min-height:520px}
 }
 </style>
 </head>
 
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#about">Skip to content</a>
 
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#top">Govind Singh</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-solid" href="Govind_Singh_Resume.pdf">Resume (PDF)</a>
-    </nav>
-  </div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
 
-<main id="main">
+<div class="shell">
 
-  <section class="wrap hero" id="top">
-    <div>
+  <div class="app" id="top">
+
+    <!-- LEFT: profile -->
+    <aside class="panel profile" aria-label="Profile">
+      <div class="p-head">
+        <span class="p-title">Profile</span>
+        <a class="round" href="Govind_Singh_Resume.pdf" aria-label="Download resume (PDF)" title="Download resume (PDF)"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></a>
+      </div>
+
+      <div class="avatar">
+        <span aria-hidden="true">GS</span>
+        <img src="photo.jpg" alt="Govind Singh" onerror="this.remove()">
+      </div>
       <h1>Govind Singh</h1>
-      <p class="lede">I keep the laptops, accounts and networks of 500+ people working across macOS, Windows and Linux.</p>
-      <p class="intro">Desktop support and IT operations engineer in Noida, India. I handle L2 and L3 support, manage devices with Intune, Kandji and JumpCloud, automate repetitive work with Ansible, Python and Shell, and work with engineering teams on Docker, Kubernetes and monitoring.</p>
-      <div class="actions">
-        <a class="btn btn-solid" href="Govind_Singh_Resume.pdf">Download resume (PDF)</a>
-        <a class="btn btn-line" href="mailto:govindsingh277@gmail.com">Email me</a>
+      <p class="role">Desktop Support and IT Operations Engineer</p>
+
+      <div class="p-actions">
+        <a class="round" href="mailto:govindsingh277@gmail.com" aria-label="Email" title="Email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <a class="round" href="https://www.linkedin.com/in/iadiboy/" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a class="round" href="https://github.com/iadiboy" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="round" href="Govind_Singh_Resume.pdf" aria-label="Resume (PDF)" title="Resume (PDF)"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></a>
       </div>
-      <ul class="facts">
-        <li><strong>4+ years</strong>in IT operations</li>
-        <li><strong>500+ users</strong>supported day to day</li>
-        <li><strong>200+ employees</strong>onboarded, moved and offboarded</li>
-        <li><strong>99.9% uptime</strong>on AWS and Linux servers</li>
+
+      <ul class="tags" aria-label="Focus areas">
+        <li>Endpoint management</li>
+        <li>Linux</li>
+        <li>Automation</li>
+        <li>Monitoring</li>
       </ul>
-    </div>
 
-    <div>
-      <div class="stage" id="stage">
-        <canvas id="fleet" aria-hidden="true"></canvas>
-        <p class="fallback">The 3D fleet view needs WebGL. The rest of this page works without it.</p>
-      </div>
-      <div class="legend" role="group" aria-label="Highlight a platform">
-        <button class="chip" type="button" data-os="mac" aria-pressed="false"><i style="--c:#1B2B3A"></i>macOS</button>
-        <button class="chip" type="button" data-os="win" aria-pressed="false"><i style="--c:#2B4BFF"></i>Windows</button>
-        <button class="chip" type="button" data-os="linux" aria-pressed="false"><i style="--c:#F2A900"></i>Linux</button>
-      </div>
-      <p class="caption">Each point stands for one supported user. The layout is an illustration, not real data. Select a platform to highlight it.</p>
-    </div>
-  </section>
+      <h2 class="p-sub">Detailed information</h2>
+      <ul class="info">
+        <li>
+          <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+          <div class="grow"><small>Full name</small><b>Govind Singh</b></div>
+        </li>
+        <li>
+          <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+          <div class="grow"><small>Current role</small><b>Senior System Administrator, Ocrolus</b></div>
+        </li>
+        <li>
+          <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <div class="grow"><small>Location</small><b>Noida, Uttar Pradesh, India</b></div>
+        </li>
+        <li>
+          <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <div class="grow"><small>Email</small><b>govindsingh277@gmail.com</b></div>
+          <button class="round" type="button" data-copy="govindsingh277@gmail.com" aria-label="Copy email address" title="Copy email address"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </li>
+      </ul>
+    </aside>
 
-  <section class="wrap sec" id="experience" aria-labelledby="h-exp">
-    <h2 id="h-exp">Experience</h2>
-    <div class="sec-body">
-      <article class="job">
-        <h3>Senior System Administrator</h3>
-        <p class="meta">Ocrolus, Noida, Uttar Pradesh, India. <time datetime="2022-06">June 2022</time> to present.</p>
-        <ul>
-          <li>Provide L2 and L3 desktop support for 500+ users on macOS, Windows and Linux, including executive-level support.</li>
-          <li>Resolve tickets and requests within SLA using Jira Service Management.</li>
-          <li>Manage devices and identity with Intune, Kandji, JumpCloud and Google Workspace, and enforce Zero Trust security policies.</li>
-          <li>Troubleshoot network issues and configure Cloudflare VPN, UniFi access points and firewalls.</li>
-          <li>Run the joiner, mover and leaver lifecycle for 200+ employees.</li>
-          <li>Automate provisioning with Ansible, Docker and Shell scripting, cutting manual effort by about 40% and removing configuration drift.</li>
-          <li>Monitor infrastructure with Prometheus and Nagios, and keep AWS and Linux servers at 99.9% uptime.</li>
+    <!-- CENTER: 3D fleet -->
+    <section class="scene" id="scene" aria-label="Fleet of 500 devices, illustration">
+      <canvas id="fleet" aria-hidden="true"></canvas>
+      <p class="fallback">The 3D fleet view needs WebGL. The rest of this page works without it.</p>
+
+      <div class="scene-top">
+        <div class="legend" role="group" aria-label="Highlight a platform">
+          <button class="chip" type="button" data-os="mac" aria-pressed="false"><i style="--c:#F2F2F2"></i>macOS</button>
+          <button class="chip" type="button" data-os="win" aria-pressed="false"><i style="--c:#E8782A"></i>Windows</button>
+          <button class="chip" type="button" data-os="linux" aria-pressed="false"><i style="--c:#7D8A9A"></i>Linux</button>
+        </div>
+        <div class="callout"><small>Platforms</small><b>3 in one fleet</b></div>
+      </div>
+
+      <div class="spot s1">
+        <button class="hot" type="button" aria-expanded="false" aria-controls="n1" aria-label="Endpoints"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <div class="note" id="n1"><strong>Endpoints</strong>Intune, Kandji, JumpCloud and Google Workspace, with Zero Trust policies on every platform.</div>
+      </div>
+      <div class="spot s2 r">
+        <button class="hot" type="button" aria-expanded="false" aria-controls="n2" aria-label="Automation"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <div class="note" id="n2"><strong>Automation</strong>Ansible, Python, Shell and Docker. About 40% less manual work and no configuration drift.</div>
+      </div>
+      <div class="spot s3">
+        <button class="hot" type="button" aria-expanded="false" aria-controls="n3" aria-label="Monitoring"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <div class="note" id="n3"><strong>Monitoring</strong>Prometheus, Nagios, Grafana and Loki, with tickets resolved within SLA.</div>
+      </div>
+
+      <nav class="dock" aria-label="Sections">
+        <a href="#about" aria-label="About" title="About"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></a>
+        <a href="#experience" aria-label="Experience" title="Experience"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></a>
+        <a href="#skills" aria-label="Skills" title="Skills"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></a>
+        <a href="#projects" aria-label="Projects" title="Projects"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></a>
+        <a href="#certifications" aria-label="Certifications and education" title="Certifications and education"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></a>
+      </nav>
+    </section>
+
+    <!-- RIGHT: metrics -->
+    <aside class="panel metrics" aria-labelledby="h-metrics">
+      <div class="m-head"><h2 id="h-metrics">Impact in numbers</h2></div>
+      <div class="m-grid">
+        <div class="tile big light">
+          <div class="t-top"><span class="t-label">Users supported</span><span class="badge">L2 and L3</span></div>
+          <strong class="t-val">500+</strong>
+          <span class="t-note">macOS, Windows and Linux</span>
+          <div class="ruler" aria-hidden="true"></div>
+        </div>
+        <div class="tile big dark">
+          <div class="t-top"><span class="t-label">Uptime</span><span class="badge">AWS</span></div>
+          <strong class="t-val">99.9%</strong>
+          <span class="t-note">AWS and Linux servers</span>
+          <div class="ruler" aria-hidden="true"></div>
+        </div>
+        <div class="tile glass">
+          <div class="t-top"><span class="t-label">Lifecycle</span><span class="badge">People</span></div>
+          <strong class="t-val">200+</strong>
+          <span class="t-note">joiners, movers, leavers</span>
+        </div>
+        <div class="tile glass">
+          <div class="t-top"><span class="t-label">Manual work</span><span class="badge">Ansible</span></div>
+          <strong class="t-val">-40%</strong>
+          <span class="t-note">through automation</span>
+        </div>
+        <div class="tile glass">
+          <div class="t-top"><span class="t-label">Experience</span><span class="badge">IT Ops</span></div>
+          <strong class="t-val">4+ yrs</strong>
+          <span class="t-note">in IT operations</span>
+        </div>
+        <div class="tile glass">
+          <div class="t-top"><span class="t-label">Certifications</span><span class="badge">RHCSA</span></div>
+          <strong class="t-val">6</strong>
+          <span class="t-note">Red Hat, AWS, Azure, Oracle</span>
+        </div>
+      </div>
+
+      <h3 class="m-sub">Career timeline</h3>
+      <svg class="line-chart" viewBox="0 0 300 84" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+        <polyline points="12,70 100,54 190,34 288,14" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#141416" stroke="#fff" stroke-width="2.5">
+          <circle cx="12" cy="70" r="5"/><circle cx="100" cy="54" r="5"/><circle cx="190" cy="34" r="5"/><circle cx="288" cy="14" r="6"/>
+        </g>
+      </svg>
+      <ol class="tl">
+        <li><time datetime="2020-10">Oct 2020</time><span>Machine learning intern, Aryabhata Technologies</span></li>
+        <li><time datetime="2022-06">Jun 2022</time><span>Started at Ocrolus</span></li>
+        <li><time datetime="2023-11">Nov 2023</time><span>Completed MCA</span></li>
+        <li><time datetime="2026-02">Feb 2026</time><span>AWS CloudOps Engineer Associate</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <main>
+    <section class="panel block sec" id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <div class="sec-body">
+        <p class="lede">I keep the laptops, accounts and networks of 500+ people working across macOS, Windows and Linux.</p>
+        <p class="muted">Desktop support and IT operations engineer in Noida, India, with 4+ years of experience. I handle L2 and L3 support, manage devices with Intune, Kandji and JumpCloud, automate repetitive work with Ansible, Python and Shell, and work with engineering teams on Docker, Kubernetes and monitoring.</p>
+        <div class="btns">
+          <a class="btn btn-solid" href="Govind_Singh_Resume.pdf">Download resume (PDF)</a>
+          <a class="btn btn-line" href="mailto:govindsingh277@gmail.com">Email me</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel block sec" id="experience" aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
+      <div class="sec-body">
+        <article class="job">
+          <h3>Senior System Administrator</h3>
+          <p class="meta">Ocrolus, Noida, Uttar Pradesh, India. <time datetime="2022-06">June 2022</time> to present.</p>
+          <ul>
+            <li>Provide L2 and L3 desktop support for 500+ users on macOS, Windows and Linux, including executive-level support.</li>
+            <li>Resolve tickets and requests within SLA using Jira Service Management.</li>
+            <li>Manage devices and identity with Intune, Kandji, JumpCloud and Google Workspace, and enforce Zero Trust security policies.</li>
+            <li>Troubleshoot network issues and configure Cloudflare VPN, UniFi access points and firewalls.</li>
+            <li>Run the joiner, mover and leaver lifecycle for 200+ employees.</li>
+            <li>Automate provisioning with Ansible, Docker and Shell scripting, cutting manual effort by about 40% and removing configuration drift.</li>
+            <li>Monitor infrastructure with Prometheus and Nagios, and keep AWS and Linux servers at 99.9% uptime.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <h3>Machine Learning Intern</h3>
+          <p class="meta">Aryabhata Technologies, Ghaziabad, Uttar Pradesh, India (remote). <time datetime="2020-10">October 2020</time> to <time datetime="2021-04">April 2021</time>.</p>
+          <ul>
+            <li>Built Python and pandas data pipelines for web scraping, cleaning and dataset preparation for model training.</li>
+            <li>Developed plant segmentation and leaf detection models with OpenCV and Scikit-Learn.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel block sec" id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <div class="sec-body">
+        <dl class="skills">
+          <dt>Platforms</dt><dd>macOS, Windows, Linux (RHEL, Ubuntu)</dd>
+          <dt>Devices and identity</dt><dd>Intune, Kandji, JumpCloud, Google Workspace, ManageEngine, MDM, Zero Trust</dd>
+          <dt>Automation</dt><dd>Ansible, Python, Shell (Bash), n8n, Docker, Kubernetes, Terraform, Proxmox, CI/CD</dd>
+          <dt>Networking</dt><dd>DNS, VPN, Cloudflare, UniFi, firewalls</dd>
+          <dt>Monitoring and tickets</dt><dd>Prometheus, Loki, Grafana, Nagios, ELK Stack, Jira Service Management</dd>
+          <dt>Cloud</dt><dd>AWS, Microsoft Azure</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel block sec" id="projects" aria-labelledby="h-proj">
+      <h2 id="h-proj">Projects</h2>
+      <div class="sec-body">
+        <article class="proj"><h3>Central monitoring</h3><p>A Prometheus, Loki and Grafana stack across multi-node environments, giving one place for metrics, logs and alerts.</p></article>
+        <article class="proj"><h3>Infrastructure as code</h3><p>Terraform and Proxmox pipelines that provision virtual machines the same way every time, with version control.</p></article>
+        <article class="proj"><h3>Load balancer automation</h3><p>HAProxy configuration for multiple Apache nodes, automated with Docker and Ansible.</p></article>
+        <article class="proj"><h3>Grafana community</h3><p>Hosted the Grafana &amp; Friends Mumbai Virtual Meetup and spoke at GitTogether x Grafana (Delhi NCR).</p></article>
+        <article class="proj"><h3>BANALIA3D STUDIO</h3><p>My own studio making custom 3D-printed ambient lighting.</p></article>
+      </div>
+    </section>
+
+    <section class="panel block sec" id="certifications" aria-labelledby="h-cert">
+      <h2 id="h-cert">Certifications and education</h2>
+      <div class="sec-body">
+        <h3 class="sub">Certifications</h3>
+        <ul class="plain">
+          <li>Red Hat Certified System Administrator (RHCSA)</li>
+          <li>AWS Certified CloudOps Engineer, Associate (valid February 2026 to February 2029)</li>
+          <li>Oracle Cloud Infrastructure Foundations Associate</li>
+          <li>Microsoft Azure Fundamentals</li>
+          <li>Microsoft Azure AI Fundamentals</li>
+          <li>CS50</li>
         </ul>
-      </article>
-      <article class="job">
-        <h3>Machine Learning Intern</h3>
-        <p class="meta">Aryabhata Technologies, Ghaziabad, Uttar Pradesh, India (remote). <time datetime="2020-10">October 2020</time> to <time datetime="2021-04">April 2021</time>.</p>
-        <ul>
-          <li>Built Python and pandas data pipelines for web scraping, cleaning and dataset preparation for model training.</li>
-          <li>Developed plant segmentation and leaf detection models with OpenCV and Scikit-Learn.</li>
+        <h3 class="sub">Education</h3>
+        <p>Master of Computer Applications (MCA), Jagran Institute of Management, Kanpur. November 2021 to November 2023.</p>
+      </div>
+    </section>
+
+    <section class="panel block sec" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contact</h2>
+      <div class="sec-body contact">
+        <p class="muted">Open to desktop support and IT operations roles. Email is the quickest way to reach me.</p>
+        <ul class="plain" style="margin-top:1rem">
+          <li><span>Email</span><a href="mailto:govindsingh277@gmail.com">govindsingh277@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/iadiboy/">linkedin.com/in/iadiboy</a></li>
+          <li><span>GitHub</span><a href="https://github.com/iadiboy">github.com/iadiboy</a></li>
         </ul>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
+  </main>
 
-  <section class="wrap sec" id="skills" aria-labelledby="h-skills">
-    <h2 id="h-skills">Skills</h2>
-    <div class="sec-body">
-      <dl class="skills">
-        <dt>Platforms</dt><dd>macOS, Windows, Linux (RHEL, Ubuntu)</dd>
-        <dt>Devices and identity</dt><dd>Intune, Kandji, JumpCloud, Google Workspace, ManageEngine, MDM, Zero Trust</dd>
-        <dt>Automation</dt><dd>Ansible, Python, Shell (Bash), n8n, Docker, Kubernetes, Terraform, Proxmox, CI/CD</dd>
-        <dt>Networking</dt><dd>DNS, VPN, Cloudflare, UniFi, firewalls</dd>
-        <dt>Monitoring and tickets</dt><dd>Prometheus, Loki, Grafana, Nagios, ELK Stack, Jira Service Management</dd>
-        <dt>Cloud</dt><dd>AWS, Microsoft Azure</dd>
-      </dl>
-    </div>
-  </section>
+  <footer class="foot">&copy; 2026 Govind Singh. Noida, India.</footer>
+</div>
 
-  <section class="wrap sec" id="projects" aria-labelledby="h-proj">
-    <h2 id="h-proj">Projects</h2>
-    <div class="sec-body">
-      <article class="proj">
-        <h3>Central monitoring</h3>
-        <p>A Prometheus, Loki and Grafana stack across multi-node environments, giving one place for metrics, logs and alerts.</p>
-      </article>
-      <article class="proj">
-        <h3>Infrastructure as code</h3>
-        <p>Terraform and Proxmox pipelines that provision virtual machines the same way every time, with version control.</p>
-      </article>
-      <article class="proj">
-        <h3>Load balancer automation</h3>
-        <p>HAProxy configuration for multiple Apache nodes, automated with Docker and Ansible.</p>
-      </article>
-      <article class="proj">
-        <h3>Grafana community</h3>
-        <p>Hosted the Grafana &amp; Friends Mumbai Virtual Meetup and spoke at GitTogether x Grafana (Delhi NCR).</p>
-      </article>
-      <article class="proj">
-        <h3>BANALIA3D STUDIO</h3>
-        <p>My own studio making custom 3D-printed ambient lighting.</p>
-      </article>
-    </div>
-  </section>
+<!-- page behaviour that does not need WebGL -->
+<script>
+(function(){
+  var spots = Array.prototype.slice.call(document.querySelectorAll('.spot'));
+  function closeAll(except){
+    spots.forEach(function(s){
+      if (s === except) return;
+      s.querySelector('.hot').setAttribute('aria-expanded','false');
+      s.querySelector('.note').classList.remove('show');
+    });
+  }
+  spots.forEach(function(s){
+    var b = s.querySelector('.hot'), n = s.querySelector('.note');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeAll(s);
+      b.setAttribute('aria-expanded', String(!open));
+      n.classList.toggle('show', !open);
+    });
+  });
+  document.addEventListener('click', function(){ closeAll(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(); });
 
-  <section class="wrap sec" id="certifications" aria-labelledby="h-cert">
-    <h2 id="h-cert">Certifications and education</h2>
-    <div class="sec-body">
-      <h3 class="sub">Certifications</h3>
-      <ul class="plain">
-        <li>Red Hat Certified System Administrator (RHCSA)</li>
-        <li>AWS Certified CloudOps Engineer, Associate (valid February 2026 to February 2029)</li>
-        <li>Oracle Cloud Infrastructure Foundations Associate</li>
-        <li>Microsoft Azure Fundamentals</li>
-        <li>Microsoft Azure AI Fundamentals</li>
-        <li>CS50</li>
-      </ul>
-      <h3 class="sub">Education</h3>
-      <p>Master of Computer Applications (MCA), Jagran Institute of Management, Kanpur. November 2021 to November 2023.</p>
-    </div>
-  </section>
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(btn.dataset.copy).then(function(){
+        var use = btn.querySelector('use');
+        use.setAttribute('href', '#i-check');
+        btn.setAttribute('aria-label', 'Copied');
+        setTimeout(function(){
+          use.setAttribute('href', '#i-copy');
+          btn.setAttribute('aria-label', 'Copy email address');
+        }, 1500);
+      });
+    });
+  });
+})();
+</script>
 
-  <section class="wrap sec" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Contact</h2>
-    <div class="sec-body contact">
-      <p>Open to desktop support and IT operations roles. Email is the quickest way to reach me.</p>
-      <ul class="plain">
-        <li><span>Email</span><a href="mailto:govindsingh277@gmail.com">govindsingh277@gmail.com</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/iadiboy/">linkedin.com/in/iadiboy</a></li>
-        <li><span>GitHub</span><a href="https://github.com/iadiboy">github.com/iadiboy</a></li>
-      </ul>
-    </div>
-  </section>
-
-</main>
-
-<footer class="wrap foot">&copy; 2026 Govind Singh. Noida, India.</footer>
-
+<!-- 3D fleet -->
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
 <script type="module">
-const stage = document.getElementById('stage');
+const stage = document.getElementById('scene');
 const canvas = document.getElementById('fleet');
 const chips = document.querySelectorAll('.chip');
 
@@ -316,16 +536,16 @@ function start(THREE){
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
   camera.position.set(0, 0, 11);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
   sun.position.set(4, 6, 8);
   scene.add(sun);
 
-  // 500 "laptops" spread evenly over a sphere
+  // 500 points, one per supported user, spread evenly over a sphere
   const N = 500, R = 3.3;
   const rnd = mulberry32(2026);
   const geo = new THREE.BoxGeometry(0.36, 0.23, 0.045);
-  const mat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 });
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05 });
   const mesh = new THREE.InstancedMesh(geo, mat, N);
   const dummy = new THREE.Object3D();
   const golden = Math.PI * (3 - Math.sqrt(5));
@@ -345,11 +565,11 @@ function start(THREE){
   }
 
   const COLORS = {
-    mac: new THREE.Color('#1B2B3A'),
-    win: new THREE.Color('#2B4BFF'),
-    linux: new THREE.Color('#F2A900')
+    mac: new THREE.Color('#F2F2F2'),
+    win: new THREE.Color('#E8782A'),
+    linux: new THREE.Color('#7D8A9A')
   };
-  const DIM = new THREE.Color('#CFD6DD');
+  const DIM = new THREE.Color('#34343A');
 
   function paint(filter){
     for (let i = 0; i < N; i++){
@@ -385,6 +605,7 @@ function start(THREE){
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    camera.position.z = Math.max(11, 10.5 / camera.aspect);   // keep the whole sphere in view on narrow screens
     camera.updateProjectionMatrix();
     draw();
   }
@@ -396,7 +617,6 @@ function start(THREE){
       tgtY = ((e.clientX - b.left) / b.width - 0.5) * 0.8;
     });
     stage.addEventListener('pointerleave', () => { tgtX = 0; tgtY = 0; });
-    // only animate while the stage is on screen
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting){ if (!running){ running = true; tick(); } }
       else { running = false; cancelAnimationFrame(raf); }
