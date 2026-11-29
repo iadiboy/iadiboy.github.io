@@ -84,22 +84,13 @@ h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-
 .info small{display:block;color:var(--muted);font-size:.78rem}
 .info b{font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
 
-/* scene */
-.scene{position:relative;min-height:680px;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 38%,#2c2c30 0%,#141415 72%)}
+/* center: portrait scene */
+.scene{position:relative;min-height:680px;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:#050506}
 .scene::before{content:"";position:absolute;left:8%;right:8%;bottom:-18%;height:55%;background:radial-gradient(closest-side,rgba(232,120,42,.38),transparent);pointer-events:none}
-.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.fallback{display:none;position:absolute;inset:0;padding:2rem;align-items:center;justify-content:center;text-align:center;color:var(--muted)}
-.scene.no-webgl canvas{display:none}
-.scene.no-webgl .fallback{display:flex}
-.scene-top{position:absolute;z-index:3;top:1rem;left:1rem;right:1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;flex-wrap:wrap}
-.legend{display:flex;flex-wrap:wrap;gap:.5rem}
-.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(30,30,33,.65);color:#fff;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
-.chip:hover{border-color:#fff}
-.chip[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
-.chip i{width:.75rem;height:.75rem;border-radius:3px;background:var(--c);display:inline-block}
-.callout{padding:.55rem .95rem;border-radius:16px;background:rgba(30,30,33,.7);border:1px solid var(--line);line-height:1.2}
+.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 98%);mask-image:linear-gradient(to bottom,#000 55%,transparent 98%)}
+.callout{position:absolute;z-index:3;top:1rem;right:1rem;padding:.6rem 1rem;border-radius:18px;background:rgba(30,30,33,.7);border:1px solid var(--line);line-height:1.25;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .callout small{display:block;color:var(--muted);font-size:.74rem}
-.callout b{color:var(--orange);font-size:1.1rem;font-weight:700}
+.callout b{color:var(--orange);font-size:1.15rem;font-weight:700}
 
 /* hotspots */
 .spot{position:absolute;z-index:3}
@@ -109,11 +100,15 @@ h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-
 .hot[aria-expanded="true"] .ic{transform:rotate(45deg)}
 .note{display:none;position:absolute;top:46px;left:0;width:min(250px,70vw);padding:.85rem 1rem;border-radius:18px;background:rgba(30,30,33,.95);border:1px solid var(--line);font-size:.88rem;line-height:1.45}
 .spot.r .note{left:auto;right:0}
+.spot.up .note{top:auto;bottom:46px}
 .note.show{display:block}
 .note strong{display:block;color:var(--orange);margin-bottom:.15rem}
-.s1{left:12%;top:24%}
-.s2{right:10%;top:42%}
-.s3{left:20%;top:60%}
+/* hotspot positions (percent of the scene): nudge to fit your photo */
+.s1{left:14%;top:26%}
+.s2{right:12%;top:34%}
+.s3{left:12%;top:60%}
+.s4{right:14%;top:62%}
+.s5{left:46%;top:46%}
 
 /* dock */
 .dock{position:absolute;z-index:3;left:50%;bottom:1.1rem;transform:translateX(-50%);display:flex;gap:.55rem;padding:.5rem;border-radius:999px;background:rgba(30,30,33,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -277,31 +272,31 @@ h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-
       </ul>
     </aside>
 
-    <!-- CENTER: 3D fleet -->
-    <section class="scene" id="scene" aria-label="Fleet of 500 devices, illustration">
-      <canvas id="fleet" aria-hidden="true"></canvas>
-      <p class="fallback">The 3D fleet view needs WebGL. The rest of this page works without it.</p>
+    <!-- CENTER: portrait -->
+    <section class="scene" id="scene" aria-label="Portrait of Govind Singh with highlights of his work">
+      <img class="portrait" src="image.png" alt="Portrait of Govind Singh" onerror="this.remove()">
 
-      <div class="scene-top">
-        <div class="legend" role="group" aria-label="Highlight a platform">
-          <button class="chip" type="button" data-os="mac" aria-pressed="false"><i style="--c:#F2F2F2"></i>macOS</button>
-          <button class="chip" type="button" data-os="win" aria-pressed="false"><i style="--c:#E8782A"></i>Windows</button>
-          <button class="chip" type="button" data-os="linux" aria-pressed="false"><i style="--c:#7D8A9A"></i>Linux</button>
-        </div>
-        <div class="callout"><small>Platforms</small><b>3 in one fleet</b></div>
-      </div>
+      <div class="callout"><small>Supporting</small><b>500+ users</b></div>
 
       <div class="spot s1">
         <button class="hot" type="button" aria-expanded="false" aria-controls="n1" aria-label="Endpoints"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
-        <div class="note" id="n1"><strong>Endpoints</strong>Intune, Kandji, JumpCloud and Google Workspace, with Zero Trust policies on every platform.</div>
+        <div class="note" id="n1"><strong>Endpoints</strong>Intune, Kandji, JumpCloud and Google Workspace, with Zero Trust policies on macOS, Windows and Linux.</div>
       </div>
       <div class="spot s2 r">
         <button class="hot" type="button" aria-expanded="false" aria-controls="n2" aria-label="Automation"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
         <div class="note" id="n2"><strong>Automation</strong>Ansible, Python, Shell and Docker. About 40% less manual work and no configuration drift.</div>
       </div>
-      <div class="spot s3">
+      <div class="spot s3 up">
         <button class="hot" type="button" aria-expanded="false" aria-controls="n3" aria-label="Monitoring"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
-        <div class="note" id="n3"><strong>Monitoring</strong>Prometheus, Nagios, Grafana and Loki, with tickets resolved within SLA.</div>
+        <div class="note" id="n3"><strong>Monitoring</strong>Prometheus, Nagios, Grafana and Loki for infrastructure health and alerts.</div>
+      </div>
+      <div class="spot s4 r up">
+        <button class="hot" type="button" aria-expanded="false" aria-controls="n4" aria-label="Support"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <div class="note" id="n4"><strong>Support</strong>L2 and L3 desktop support, including executive-level support, with tickets resolved within SLA.</div>
+      </div>
+      <div class="spot s5">
+        <button class="hot" type="button" aria-expanded="false" aria-controls="n5" aria-label="Cloud and Linux"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <div class="note" id="n5"><strong>Cloud and Linux</strong>AWS and Linux servers at 99.9% uptime, with RHCSA and AWS certifications.</div>
       </div>
 
       <nav class="dock" aria-label="Sections">
@@ -466,7 +461,6 @@ h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-
   <footer class="foot">&copy; 2026 Govind Singh. Noida, India.</footer>
 </div>
 
-<!-- page behaviour that does not need WebGL -->
 <script>
 (function(){
   var spots = Array.prototype.slice.call(document.querySelectorAll('.spot'));
@@ -505,139 +499,6 @@ h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-
     });
   });
 })();
-</script>
-
-<!-- 3D fleet -->
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-</script>
-<script type="module">
-const stage = document.getElementById('scene');
-const canvas = document.getElementById('fleet');
-const chips = document.querySelectorAll('.chip');
-
-try {
-  const THREE = await import('three');
-  start(THREE);
-} catch (err) {
-  stage.classList.add('no-webgl');   // CDN blocked or WebGL unavailable
-}
-
-function mulberry32(a){
-  return function(){
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function start(THREE){
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 0, 11);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.0));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
-  sun.position.set(4, 6, 8);
-  scene.add(sun);
-
-  // 500 points, one per supported user, spread evenly over a sphere
-  const N = 500, R = 3.3;
-  const rnd = mulberry32(2026);
-  const geo = new THREE.BoxGeometry(0.36, 0.23, 0.045);
-  const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05 });
-  const mesh = new THREE.InstancedMesh(geo, mat, N);
-  const dummy = new THREE.Object3D();
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const platform = [];
-
-  for (let i = 0; i < N; i++){
-    const y = 1 - (i / (N - 1)) * 2;
-    const r = Math.sqrt(1 - y * y);
-    const t = golden * i;
-    const x = Math.cos(t) * r, z = Math.sin(t) * r;
-    dummy.position.set(x * R, y * R, z * R);
-    dummy.lookAt(x * R * 2, y * R * 2, z * R * 2);
-    dummy.updateMatrix();
-    mesh.setMatrixAt(i, dummy.matrix);
-    const p = rnd();
-    platform.push(p < 0.40 ? 'mac' : p < 0.75 ? 'win' : 'linux');
-  }
-
-  const COLORS = {
-    mac: new THREE.Color('#F2F2F2'),
-    win: new THREE.Color('#E8782A'),
-    linux: new THREE.Color('#7D8A9A')
-  };
-  const DIM = new THREE.Color('#34343A');
-
-  function paint(filter){
-    for (let i = 0; i < N; i++){
-      const on = filter === 'all' || filter === platform[i];
-      mesh.setColorAt(i, on ? COLORS[platform[i]] : DIM);
-    }
-    mesh.instanceColor.needsUpdate = true;
-  }
-
-  const fleet = new THREE.Group();
-  fleet.add(mesh);
-  scene.add(fleet);
-
-  let filter = 'all', spin = 0;
-  let tgtX = 0, tgtY = 0, curX = 0, curY = 0;
-  let running = false, raf = 0;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function draw(){
-    fleet.rotation.y = spin + curY;
-    fleet.rotation.x = 0.3 + curX;
-    renderer.render(scene, camera);
-  }
-  function tick(){
-    spin += 0.003;
-    curX += (tgtX - curX) * 0.06;
-    curY += (tgtY - curY) * 0.06;
-    draw();
-    raf = requestAnimationFrame(tick);
-  }
-  function resize(){
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.position.z = Math.max(11, 10.5 / camera.aspect);   // keep the whole sphere in view on narrow screens
-    camera.updateProjectionMatrix();
-    draw();
-  }
-
-  if (!reduce){
-    stage.addEventListener('pointermove', e => {
-      const b = stage.getBoundingClientRect();
-      tgtX = ((e.clientY - b.top) / b.height - 0.5) * 0.5;
-      tgtY = ((e.clientX - b.left) / b.width - 0.5) * 0.8;
-    });
-    stage.addEventListener('pointerleave', () => { tgtX = 0; tgtY = 0; });
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting){ if (!running){ running = true; tick(); } }
-      else { running = false; cancelAnimationFrame(raf); }
-    }).observe(stage);
-  }
-
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    const v = chip.dataset.os;
-    filter = (filter === v) ? 'all' : v;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.os === filter)));
-    paint(filter);
-    draw();
-  }));
-
-  new ResizeObserver(resize).observe(stage);
-  paint('all');
-  resize();
-}
 </script>
 </body>
 </html>
